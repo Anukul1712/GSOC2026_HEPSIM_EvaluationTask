@@ -1,6 +1,6 @@
 # HEPSIM Quark-Gluon Jet Classification
 
-This repository contains the end-to-end Jupyter notebook to analyze the Pythia 8 Quark and Gluon Jets dataset (from Zenodo). The notebook processes 500k jets, applies Lorentz boosts to the jet center-of-mass frame, extracts informative physics observables (invariant mass, jet width, pT-dispersion, and rest-frame isotropy metrics), and evaluates state-of-the-art ML classifiers to distinguish Quarks from Gluons.
+This repository contains an end-to-end Jupyter notebook for analyzing the Pythia 8 Quark and Gluon Jets dataset (from Zenodo). The notebook processes 500k jets, applies Lorentz boosts to the jet center-of-mass frame, extracts informative physics observables (invariant mass, jet width, pT-dispersion, and rest-frame isotropy metrics), and evaluates state-of-the-art ML classifiers to distinguish Quarks from Gluons.
 
 ## Prerequisites
 
@@ -41,10 +41,35 @@ The dataset files (`QG_jets_*.npz`) MUST be placed inside the `Dataset` folder r
    - Feature Importance Analysis (MDI vs Permutation Importance)
    - Machine Learning Classification (Logistic Regression, k-NN, HistGBT, and PyTorch MLP)
 
-## Expected Outputs
+## Final Results Summary
 
-By the end of the notebook execution, you will see:
-- Visual distributions of Lab-Frame and Rest-Frame observables.
-- Heatmaps of the jet constituents in the rest frame.
-- Feature importance bar charts.
-- ROC Curves showing classification performance (~0.88 AUC distinguishing quarks from gluons).
+### Dataset
+- **Total jets:** 500,000
+- **Quark jets:** 250,000
+- **Gluon jets:** 250,000
+- **Total real constituents Q:** 8,361,929
+- **Total real constituents G:** 13,274,204
+- **Mean multiplicity Q / G:** 33.45 / 53.10
+
+### Jet observables (mean Q / G)
+- **mass:** 32.1748 / 46.8005
+- **width:** 0.0391 / 0.0652
+- **ptD:** 0.3819 / 0.2732
+
+### Classifier AUC (combined feature set)
+- **Logistic Regression:** 0.8568
+- **k-NN (n=25, Manhattan):** 0.8603
+- **HistGBT:** 0.8757
+- **MLP (all features):** 0.8798
+
+### Feature-set ablation (HistGBT)
+- **Lab only:** AUC=0.8659
+- **CM only:** AUC=0.8521
+- **Lab + CM:** AUC=0.8752
+
+### Best Features and Stability
+- **Best overall model:** MLP (all features) AUC=0.8798
+- **Best single feature:** multiplicity AUC=0.8384
+- **Top MDI feature:** multiplicity
+- **Top permutation feature:** multiplicity
+- **CV stability (5-fold HistGBT):** 0.8706 +/- 0.0029
